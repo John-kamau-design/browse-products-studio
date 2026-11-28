@@ -153,7 +153,7 @@ export function App() {
               Browse Products
             </h1>
             <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-              Clean card hierarchy, disciplined spacing, instant filtering, and direct links to{' '}
+              direct links to{' '}
               <a
                 href={ROUTEFORGE_BASE_URL}
                 target="_blank"
