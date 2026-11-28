@@ -9,12 +9,14 @@ import {
   MapPin,
   Store,
   RotateCcw,
+  ExternalLink,
 } from 'lucide-react';
 import {
   CATEGORIES,
   CATALOG_PRODUCTS,
   CatalogProduct,
   CategoryFilter,
+  ROUTEFORGE_BASE_URL,
   SortOption,
 } from './data/catalog';
 import { ProductCard } from './components/ProductCard';
@@ -31,6 +33,15 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (!inspectedProduct) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspectedProduct(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [inspectedProduct]);
 
   const toggleSave = (id: string) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -74,13 +85,22 @@ export function App() {
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div>
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-lg font-extrabold tracking-tight">
               browse<span className="text-[var(--accent-primary)]">.</span>studio
             </span>
-            <span className="ml-2 rounded-md border border-[var(--border-accent)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[var(--accent-strong)] uppercase">
+            <span className="rounded-md border border-[var(--border-accent)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[var(--accent-strong)] uppercase">
               Standalone Sandbox
             </span>
+            <a
+              href={ROUTEFORGE_BASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)] transition hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+            >
+              <span>routeforge.co.ke</span>
+              <ExternalLink className="h-3 w-3 text-[var(--accent-primary)]" />
+            </a>
           </div>
 
           <div className="flex items-center gap-2">
@@ -130,7 +150,16 @@ export function App() {
               Browse Products
             </h1>
             <p className="mt-1.5 text-sm text-[var(--text-muted)]">
-              Clean card hierarchy, disciplined spacing, and instant category filtering.
+              Clean card hierarchy, disciplined spacing, instant filtering, and direct links to{' '}
+              <a
+                href={ROUTEFORGE_BASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--accent-strong)] underline decoration-[var(--border-accent)] underline-offset-4 hover:opacity-90"
+              >
+                routeforge.co.ke
+              </a>
+              .
             </p>
           </div>
 
@@ -226,6 +255,22 @@ export function App() {
         )}
       </main>
 
+      {/* Footer with RouteForge Link */}
+      <footer className="mt-12 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/60">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
+          <span>Browse Products Studio · Independent UI Exploration</span>
+          <a
+            href={ROUTEFORGE_BASE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold text-[var(--accent-strong)] hover:underline"
+          >
+            <span>Visit routeforge.co.ke</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </footer>
+
       {/* Slide-Over Quick-Inspect Drawer */}
       {inspectedProduct && (
         <div
@@ -270,8 +315,21 @@ export function App() {
             </div>
 
             <p className="mt-4 text-xs text-[var(--text-muted)]">
-              Variant Specification: <strong className="text-[var(--text-primary)]">{inspectedProduct.variantLabel}</strong>
+              Variant Specification:{' '}
+              <strong className="text-[var(--text-primary)]">{inspectedProduct.variantLabel}</strong>
             </p>
+
+            <div className="mt-6 flex flex-col gap-2.5">
+              <a
+                href={inspectedProduct.routeForgeUrl || ROUTEFORGE_BASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-extrabold text-[var(--accent-contrast)] transition hover:opacity-90"
+              >
+                <span>Open on routeforge.co.ke</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       )}

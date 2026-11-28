@@ -21,7 +21,11 @@ export interface CatalogProduct {
   accentFrom: string;
   accentTo: string;
   iconKind: 'chair' | 'kitchen' | 'care' | 'bag' | 'lamp' | 'organizer';
+  imageUrl?: string;
+  routeForgeUrl?: string;
 }
+
+export const ROUTEFORGE_BASE_URL = 'https://routeforge.co.ke';
 
 export const CATEGORIES: CategoryFilter[] = [
   'All',
@@ -46,6 +50,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#22c55e',
     accentTo: '#15803d',
     iconKind: 'chair',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-02',
@@ -60,6 +65,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#34d399',
     accentTo: '#059669',
     iconKind: 'kitchen',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-03',
@@ -75,6 +81,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#2dd4bf',
     accentTo: '#0f766e',
     iconKind: 'care',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-04',
@@ -88,6 +95,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#4ade80',
     accentTo: '#166534',
     iconKind: 'bag',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-05',
@@ -102,6 +110,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#10b981',
     accentTo: '#047857',
     iconKind: 'lamp',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-06',
@@ -116,6 +125,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#6ee7b7',
     accentTo: '#059669',
     iconKind: 'organizer',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-07',
@@ -130,6 +140,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#34d399',
     accentTo: '#115e59',
     iconKind: 'bag',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
     id: 'prod-08',
@@ -143,5 +154,6 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#22c55e',
     accentTo: '#065f46',
     iconKind: 'organizer',
+    routeForgeUrl: 'https://routeforge.co.ke',
   },
 ];

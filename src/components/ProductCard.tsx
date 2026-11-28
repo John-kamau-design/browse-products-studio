@@ -1,4 +1,15 @@
-import { Heart, Star, ArrowUpRight, Armchair, UtensilsCrossed, Sparkles, ShoppingBag, Lamp, Boxes } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+  Heart,
+  Star,
+  ArrowUpRight,
+  Armchair,
+  UtensilsCrossed,
+  Sparkles,
+  ShoppingBag,
+  Lamp,
+  Boxes,
+} from 'lucide-react';
 import { CatalogProduct } from '../data/catalog';
 
 interface ProductCardProps {
@@ -9,7 +20,10 @@ interface ProductCardProps {
 }
 
 function ProductGlyph({ kind }: { kind: CatalogProduct['iconKind'] }) {
-  const props = { className: 'h-10 w-10 text-white/95 transition-transform duration-300 group-hover:scale-110' };
+  const props = {
+    className: 'h-10 w-10 text-white/95 transition-transform duration-300 group-hover:scale-110',
+    'aria-hidden': true as const,
+  };
   switch (kind) {
     case 'chair':
       return <Armchair {...props} />;
@@ -27,6 +41,14 @@ function ProductGlyph({ kind }: { kind: CatalogProduct['iconKind'] }) {
 }
 
 export function ProductCard({ product, isSaved, onToggleSave, onInspect }: ProductCardProps) {
+  const [imgFailed, setImgFailed] = useState<boolean>(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [product.imageUrl]);
+
+  const showImage = Boolean(product.imageUrl) && !imgFailed;
+
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-accent)] hover:shadow-xl">
       {/* Dedicated Media Header — Zero Text Collision */}
@@ -35,10 +57,24 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
           style={{
             background: `linear-gradient(135deg, ${product.accentFrom}33, ${product.accentTo}1a)`,
           }}
-          className="relative flex aspect-[4/3] w-full items-center justify-center border-b border-[var(--border-subtle)] p-4"
+          className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[var(--border-subtle)]"
         >
+          {showImage ? (
+            <img
+              src={product.imageUrl}
+              alt={product.title}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-black/20 shadow-inner">
+              <ProductGlyph kind={product.iconKind} />
+            </div>
+          )}
+
           {product.badge && (
-            <span className="absolute top-3 left-3 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)]/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[var(--accent-strong)] uppercase backdrop-blur-md">
+            <span className="absolute top-3 left-3 z-10 rounded-full border border-[var(--border-accent)] bg-[var(--bg-surface)]/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[var(--accent-strong)] uppercase backdrop-blur-md">
               {product.badge}
             </span>
           )}
@@ -48,16 +84,12 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
             aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
             aria-pressed={isSaved}
             onClick={() => onToggleSave(product.id)}
-            className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] backdrop-blur-md transition hover:border-[var(--border-accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none"
+            className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] backdrop-blur-md transition hover:border-[var(--border-accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:outline-none"
           >
             <Heart
               className={`h-4 w-4 ${isSaved ? 'fill-emerald-400 text-emerald-400' : 'text-[var(--text-muted)]'}`}
             />
           </button>
-
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-black/20 shadow-inner">
-            <ProductGlyph kind={product.iconKind} />
-          </div>
         </div>
 
         {/* Clean Metadata Stack */}
