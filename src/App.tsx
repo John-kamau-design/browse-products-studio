@@ -29,10 +29,15 @@ export function App() {
   const [savedIds, setSavedIds] = useState<string[]>(['prod-01']);
   const [onlySaved, setOnlySaved] = useState<boolean>(false);
   const [inspectedProduct, setInspectedProduct] = useState<CatalogProduct | null>(null);
+  const [drawerImgFailed, setDrawerImgFailed] = useState<boolean>(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    setDrawerImgFailed(false);
+  }, [inspectedProduct]);
 
   useEffect(() => {
     if (!inspectedProduct) return;
@@ -82,7 +87,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -140,7 +144,6 @@ export function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Page Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-extrabold tracking-wider text-[var(--accent-strong)] uppercase">
@@ -163,7 +166,6 @@ export function App() {
             </p>
           </div>
 
-          {/* Search & Sort Controls */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative min-w-[220px] flex-1 sm:flex-initial">
               <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[var(--text-muted)]" />
@@ -193,7 +195,6 @@ export function App() {
           </div>
         </div>
 
-        {/* Category Filter Pills */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
           <div role="group" aria-label="Product categories" className="flex flex-wrap gap-2">
             {CATEGORIES.map((category) => {
@@ -221,7 +222,6 @@ export function App() {
           </span>
         </div>
 
-        {/* Product Grid or Clean Empty Reset State */}
         {filteredProducts.length === 0 ? (
           <div className="my-12 flex flex-col items-center justify-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-14 text-center">
             <p className="text-base font-extrabold">No matching products in this view</p>
@@ -255,7 +255,6 @@ export function App() {
         )}
       </main>
 
-      {/* Footer with RouteForge Link */}
       <footer className="mt-12 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/60">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
           <span>Browse Products Studio · Independent UI Exploration</span>
@@ -271,7 +270,6 @@ export function App() {
         </div>
       </footer>
 
-      {/* Slide-Over Quick-Inspect Drawer */}
       {inspectedProduct && (
         <div
           role="dialog"
@@ -281,7 +279,7 @@ export function App() {
           onClick={() => setInspectedProduct(null)}
         >
           <div
-            className="w-full max-w-md border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:border-t-0 sm:border-l"
+            className="w-full max-w-md overflow-y-auto border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl sm:border-t-0 sm:border-l"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
@@ -297,6 +295,17 @@ export function App() {
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            {inspectedProduct.imageUrl && !drawerImgFailed && (
+              <div className="mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
+                <img
+                  src={inspectedProduct.imageUrl}
+                  alt={inspectedProduct.title}
+                  onError={() => setDrawerImgFailed(true)}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
 
             <h2 className="mt-5 text-xl font-extrabold">{inspectedProduct.title}</h2>
             <p className="mt-1 text-2xl font-extrabold text-[var(--accent-primary)]">

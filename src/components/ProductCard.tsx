@@ -51,7 +51,6 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
 
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-accent)] hover:shadow-xl">
-      {/* Dedicated Media Header — Zero Text Collision */}
       <div>
         <div
           style={{
@@ -63,7 +62,6 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
             <img
               src={product.imageUrl}
               alt={product.title}
-              loading="lazy"
               onError={() => setImgFailed(true)}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -92,7 +90,6 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
           </button>
         </div>
 
-        {/* Clean Metadata Stack */}
         <div className="p-4">
           <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[var(--text-muted)]">
             <span className="truncate">{product.merchant}</span>
@@ -112,7 +109,6 @@ export function ProductCard({ product, isSaved, onToggleSave, onInspect }: Produ
         </div>
       </div>
 
-      {/* Price & Action Footer */}
       <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-3">
         <div>
           <p className="text-sm font-extrabold tabular-nums text-[var(--text-primary)]">

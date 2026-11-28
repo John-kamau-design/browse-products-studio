@@ -21,7 +21,7 @@ export interface CatalogProduct {
   accentFrom: string;
   accentTo: string;
   iconKind: 'chair' | 'kitchen' | 'care' | 'bag' | 'lamp' | 'organizer';
-  imageUrl?: string;
+  imageUrl: string;
   routeForgeUrl?: string;
 }
 
@@ -50,6 +50,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#22c55e',
     accentTo: '#15803d',
     iconKind: 'chair',
+    imageUrl: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -65,6 +66,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#34d399',
     accentTo: '#059669',
     iconKind: 'kitchen',
+    imageUrl: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -81,6 +83,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#2dd4bf',
     accentTo: '#0f766e',
     iconKind: 'care',
+    imageUrl: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -95,6 +98,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#4ade80',
     accentTo: '#166534',
     iconKind: 'bag',
+    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -110,6 +114,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#10b981',
     accentTo: '#047857',
     iconKind: 'lamp',
+    imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -125,6 +130,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#6ee7b7',
     accentTo: '#059669',
     iconKind: 'organizer',
+    imageUrl: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -140,6 +146,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#34d399',
     accentTo: '#115e59',
     iconKind: 'bag',
+    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
   {
@@ -154,6 +161,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     accentFrom: '#22c55e',
     accentTo: '#065f46',
     iconKind: 'organizer',
+    imageUrl: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80',
     routeForgeUrl: 'https://routeforge.co.ke',
   },
 ];
